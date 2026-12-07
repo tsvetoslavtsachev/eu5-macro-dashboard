@@ -193,3 +193,20 @@ def test_derive_series_turns_the_monthly_ecb_stock_into_credit_to_gdp():
     snap = {"DE_LOANS_HH": _m([100.0] * 24), "DE_NGDP": _q([25.0] * 8)}
     out = derive_series(snap)
     assert "DE_CREDIT_GDP_HH" in out and out["DE_CREDIT_GDP_HH"].iloc[-1] == pytest.approx(100.0)
+
+
+def test_the_saturday_run_names_only_known_countries_each_once():
+    """ПРОЛЕТР4С2 (Франция): съботният ход чете `EU5_COUNTRIES` от workflow-а;
+    непозната или повторена страна би счупила хода или би го пуснала два пъти."""
+    import re
+
+    from config import COUNTRIES
+
+    wf = (ROOT / ".github" / "workflows" / "weekly_update.yml").read_text(encoding="utf-8")
+    m = re.search(r'^\s*EU5_COUNTRIES:\s*"([^"]*)"', wf, re.M)
+    assert m, "EU5_COUNTRIES липсва в workflow-а"
+    listed = m.group(1).split()
+    assert listed, "съботният ход е без нито една страна"
+    assert len(listed) == len(set(listed)), f"повторена страна: {listed}"
+    assert set(listed) <= set(COUNTRIES), f"непозната страна: {set(listed) - set(COUNTRIES)}"
+    assert listed[0] == "DE" and "FR" in listed
