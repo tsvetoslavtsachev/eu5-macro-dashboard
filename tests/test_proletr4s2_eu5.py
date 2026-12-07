@@ -209,7 +209,7 @@ def test_the_saturday_run_names_only_known_countries_each_once():
     assert listed, "съботният ход е без нито една страна"
     assert len(listed) == len(set(listed)), f"повторена страна: {listed}"
     assert set(listed) <= set(COUNTRIES), f"непозната страна: {set(listed) - set(COUNTRIES)}"
-    assert listed[0] == "DE" and {"FR", "IT", "ES"} <= set(listed)
+    assert listed[0] == "DE" and {"FR", "IT", "ES", "UK"} <= set(listed)
 
 
 def _outcome(fn, *args):

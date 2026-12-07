@@ -62,7 +62,7 @@ from typing import Optional
 
 import pandas as pd
 
-from config import localize
+from config import COUNTRY, localize
 
 logger = logging.getLogger(__name__)
 
@@ -140,9 +140,24 @@ INTEREST_KEY = localize("XX_GOV_INTEREST")
 PRIMARY_KEY = localize("XX_GOV_PRIMARY")
 INTEREST_MEUR_KEY = localize("XX_GOV_INTEREST_MEUR")
 DEBT_MEUR_KEY = localize("XX_GOV_DEBT_MEUR")
+if COUNTRY == "UK":
+    # ПРОЛЕТР4С2: съставките на Великобритания са в £ млн; ключът не лъже за валутата.
+    INTEREST_MEUR_KEY, DEBT_MEUR_KEY = "UK_GOV_INTEREST_MGBP", "UK_GOV_DEBT_MGBP"
 AVG_RATE_KEY = localize("XX_GOV_AVG_RATE")
 LENDING_KEY = localize("XX_LENDING_RATE")
 CREDIT_SPREAD_KEY = localize("XX_CREDIT_SPREAD")
+# Котвата на кредитния спред: Бундът за еврозоната; за Великобритания собственият
+# гилт (ипотеките на домакинствата срещу държавата, не срещу Германия).
+CREDIT_ANCHOR_KEY = localize("XX_LT_RATE") if COUNTRY == "UK" else "DE_LT_RATE"
+
+# ПРОЛЕТР4С2 (Великобритания): съставките в £ млн и изведените от тях проценти.
+UK_FLOW_RATIOS = (
+    ("UK_TRADE_GS", "UK_TRADE_MGBP"),
+    ("UK_GOV_BALANCE", "UK_GOV_BALANCE_MGBP"),
+    ("UK_GOV_INTEREST", "UK_GOV_INTEREST_MGBP"),
+)
+UK_DEBT_KEY, UK_DEBT_MGBP_KEY = "UK_GOV_DEBT", "UK_GOV_DEBT_MGBP"
+UK_LOANS_PARTS = ("UK_LOANS_SECURED", "UK_CONSUMER_CREDIT")
 
 
 def bund_spread(bg: Optional[pd.Series], de: Optional[pd.Series]) -> Optional[pd.Series]:
@@ -210,6 +225,47 @@ def avg_interest_rate(interest_meur: Optional[pd.Series], debt_meur: Optional[pd
     return out
 
 
+def flow_to_gdp(flow: Optional[pd.Series], ngdp: Optional[pd.Series]) -> Optional[pd.Series]:
+    """Тримесечен поток ÷ номиналния БВП на СЪЩОТО тримесечие × 100 (%).
+
+    Така Евростат дава `gov_10q_ggnfa` в PC_GDP; 4-тримесечната плъзгаща идва от
+    каталожната трансформация (`roll4q_mean`), както за еврозоната.
+    """
+    f, g = _to_quarterly_periods(flow), _to_quarterly_periods(ngdp)
+    if f is None or g is None:
+        return None
+    g = g[g > 0]
+    common = f.index.intersection(g.index)
+    if len(common) == 0:
+        return None
+    out = (f.loc[common] / g.loc[common] * 100.0).sort_index()
+    out.index = out.index.to_timestamp(how="start")
+    return out
+
+
+def stock_sum(*parts: Optional[pd.Series]) -> Optional[pd.Series]:
+    """Сбор на салда, само за месеци с всички съставки."""
+    if any(p is None or len(p) == 0 for p in parts):
+        return None
+    both = pd.concat([p.dropna() for p in parts], axis=1, sort=True).dropna()
+    if both.empty:
+        return None
+    return both.sum(axis=1)
+
+
+def derive_uk_inputs(snapshot: dict[str, pd.Series]) -> dict[str, pd.Series]:
+    """Великобритания: процентите от £ млн преди общата верига (първичен, средна лихва и т.н.)."""
+    ngdp = snapshot.get(NGDP_KEY)
+    for key, part in UK_FLOW_RATIOS:
+        _put(snapshot, key, flow_to_gdp(snapshot.get(part), ngdp), (part, NGDP_KEY))
+    debt = credit_to_gdp(snapshot.get(UK_DEBT_MGBP_KEY), ngdp)
+    if debt is not None:
+        debt.name = UK_DEBT_KEY
+    _put(snapshot, UK_DEBT_KEY, debt, (UK_DEBT_MGBP_KEY, NGDP_KEY))
+    _put(snapshot, CREDIT_STOCK_KEY, stock_sum(*(snapshot.get(k) for k in UK_LOANS_PARTS)), UK_LOANS_PARTS)
+    return snapshot
+
+
 def _put(snapshot: dict, key: str, series: Optional[pd.Series], parts: tuple[str, ...]) -> None:
     if series is None or series.empty:
         logger.warning("%s: липсва съставка (%s) — изведената серия не се ражда.",
@@ -226,6 +282,8 @@ def derive_series(snapshot: dict[str, pd.Series]) -> dict[str, pd.Series]:
     всички консуматори — `--status`, лицето, context експортът — едно и също
     число от едно място.
     """
+    if COUNTRY == "UK":
+        derive_uk_inputs(snapshot)
     _put(snapshot, PRIMARY_KEY,
          primary_balance(snapshot.get(BALANCE_KEY), snapshot.get(INTEREST_KEY)),
          (BALANCE_KEY, INTEREST_KEY))
@@ -235,8 +293,8 @@ def derive_series(snapshot: dict[str, pd.Series]) -> dict[str, pd.Series]:
     # Кредитният спред: същата сметка като спреда към Бунда, с лихвата по новите
     # кредити за фирми на мястото на държавната доходност.
     _put(snapshot, CREDIT_SPREAD_KEY,
-         bund_spread(snapshot.get(LENDING_KEY), snapshot.get(DE_LT_KEY)),
-         (LENDING_KEY, DE_LT_KEY))
+         bund_spread(snapshot.get(LENDING_KEY), snapshot.get(CREDIT_ANCHOR_KEY)),
+         (LENDING_KEY, CREDIT_ANCHOR_KEY))
 
     if BG_LT_KEY == DE_LT_KEY:
         # Германия: спред към самата себе си няма (ГЕ-1), редът не е в каталога.
