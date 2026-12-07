@@ -209,4 +209,79 @@ def test_the_saturday_run_names_only_known_countries_each_once():
     assert listed, "съботният ход е без нито една страна"
     assert len(listed) == len(set(listed)), f"повторена страна: {listed}"
     assert set(listed) <= set(COUNTRIES), f"непозната страна: {set(listed) - set(COUNTRIES)}"
-    assert listed[0] == "DE" and "FR" in listed
+    assert listed[0] == "DE" and {"FR", "IT"} <= set(listed)
+
+
+def _outcome(fn, *args):
+    """Хваща и прескачането: `pytest.raises(Failed)` пуска `Skipped` да мине и
+    тестът излиза прескочен, а не паднал (мутацията би останала незабелязана)."""
+    try:
+        fn(*args)
+    except BaseException as e:  # noqa: BLE001 — Skipped/Failed са BaseException
+        return e
+    return None
+
+
+class _FakeAdapter:
+    def __init__(self, path):
+        self.cache_path = path
+
+
+@pytest.fixture
+def guard(monkeypatch, tmp_path):
+    import tests._cache_guard as g
+
+    paths = [tmp_path / "eurostat_cache.json", tmp_path / "ecb_cache.json"]
+    monkeypatch.setattr(g, "build_adapters", lambda: {"eurostat": _FakeAdapter(paths[0]),
+                                                      "ecb": _FakeAdapter(paths[1])})
+    return g, paths
+
+
+def test_the_cache_guard_passes_a_complete_snapshot(guard):
+    g, paths = guard
+    paths[0].write_text("{}", encoding="utf-8")
+    assert g.complete_or_skip({"A": 1, "B": 2}, {"A": {}, "B": {}}) is None
+
+
+def test_the_cache_guard_skips_only_when_no_cache_file_exists(guard):
+    g, _ = guard
+    out = _outcome(g.complete_or_skip, {"A": 1}, {"A": {}, "B": {}})
+    assert type(out) is pytest.skip.Exception, f"очаквах прескачане, дойде {type(out).__name__}"
+
+
+def test_the_cache_guard_fails_loudly_when_a_cache_file_exists_but_series_are_missing(guard):
+    """ПРОЛЕТР4С2 (Италия): кешът на диска и празен снапшот е грешка, не тишина."""
+    g, paths = guard
+    paths[1].write_text("{}", encoding="utf-8")
+    out = _outcome(g.complete_or_skip, {"A": 1}, {"A": {}, "B": {}})
+    assert type(out) is pytest.fail.Exception, f"очаквах грешка, дойде {type(out).__name__}"
+    assert "'B'" in str(out) and "ecb_cache.json" in str(out)
+
+
+def _quarterly(values, end):
+    idx = pd.date_range(end=pd.Timestamp(end), periods=len(values), freq="QS")
+    return pd.Series(values, index=idx, dtype=float)
+
+
+def test_rolling_series_are_shown_as_they_are_scored():
+    """ПРОЛЕТР4С2 (Италия): салдото на Италия излизаше -2,0 (голото 2-ро тримесечие)
+    под име „4-тримесечна плъзгаща“, а z описваше плъзгащата (-3,1). Стойността в
+    `series_data.json` е плъзгащата, т.е. същото, което оценката вижда."""
+    import numpy as np
+    from datetime import date
+
+    from export.series_data import build_series_data
+
+    rng = np.random.default_rng(7)
+    noise = list(rng.normal(-3.0, 4.0, 60))
+    tail = [-4.2, 2.7, -8.9, -2.0]
+    snap = {"DE_GOV_BALANCE": _quarterly(noise + tail, end="2026-04-01"),
+            "DE_PERMITS": _quarterly(list(np.linspace(80, 120, 64)), end="2026-04-01")}
+    d = build_series_data(snapshot=snap, lens_reports=None, today=date(2026, 12, 7))
+    bal = d["series"]["DE_GOV_BALANCE"]
+    assert bal["meta"]["transform"] == "roll4q_mean"
+    assert bal["latest"]["value"] == pytest.approx(sum(tail) / 4)
+    assert bal["chart"]["values"][-1] == pytest.approx(sum(tail) / 4)
+    per = d["series"]["DE_PERMITS"]
+    assert per["meta"]["transform"] == "yoy_roll4"
+    assert per["latest"]["value"] < 20 and per["meta"]["change_kind"] == "absolute"

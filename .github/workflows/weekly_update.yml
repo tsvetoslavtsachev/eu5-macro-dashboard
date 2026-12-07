@@ -17,7 +17,7 @@ permissions:
 env:
   # Страните, които Ц. е пуснал (реш. Б2-7: табло по табло). Нова страна влиза
   # тук с неговото „да“.
-  EU5_COUNTRIES: "DE FR"
+  EU5_COUNTRIES: "DE FR IT"
 
 jobs:
   update:

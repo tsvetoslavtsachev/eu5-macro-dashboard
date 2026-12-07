@@ -12,6 +12,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
+from tests._cache_guard import complete_or_skip
+
 from analysis.lens_history import append_journal, load_journal
 from analysis.temperature import temperature
 from analysis.tension import annihilation
@@ -166,8 +168,7 @@ def live_state(tmp_path_factory):
         snapshot.update(adapter.get_snapshot(keys))
     # Живата верига (мандат №54): splice → derive; пълнотата се брои СЛЕД нея.
     snapshot = derive_series(splice_loans(snapshot))
-    if len(snapshot) < len(SERIES_CATALOG):
-        pytest.skip("кешът в data/ е непълен — тестът иска комитнатия кеш")
+    complete_or_skip(snapshot, SERIES_CATALOG)
 
     journal = load_journal()
     if journal.empty:
