@@ -1,0 +1,67 @@
+name: Съботно обновяване на данните
+
+# eu5-macro-dashboard (ПРОЛЕТР4С2, реш. Б2-1): по образеца на bg-macro-dashboard.
+# Страница няма (лицата са досиетата), затова няма и GitHub Pages: файловете
+# `output/api/<страна>/` се комитват в репото и уредите ги четат от git.
+
+on:
+  schedule:
+    # Сб 02:41 UTC: след България (02:37), преди съботния ритуал. Нечетна минута
+    # срещу опашката на кръглия час.
+    - cron: "41 2 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Страните, които Ц. е пуснал (реш. Б2-7: табло по табло). Нова страна влиза
+  # тук с неговото „да“.
+  EU5_COUNTRIES: "DE"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    name: Обновяване на данните за страните
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Зависимости
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Тестове (гейт преди генерирането)
+        run: pytest -q
+
+      # Тримесечните серии имат TTL 30 дни, а ходът е седмичен: съботата винаги
+      # тегли наново (корен-фиксът №42 на България).
+      - name: Данните и файловете, страна по страна
+        run: |
+          for cc in $EU5_COUNTRIES; do
+            python run.py --country "$cc" --briefing --refresh
+          done
+
+      - name: Статус
+        run: |
+          for cc in $EU5_COUNTRIES; do
+            python run.py --country "$cc" --status
+          done
+
+      - name: Commit и push
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A data output
+          git diff --staged --quiet || git commit -m "🔄 Съботно обновяване $(date +'%Y-%m-%d')"
+          git push

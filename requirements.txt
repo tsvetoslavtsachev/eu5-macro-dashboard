@@ -1,0 +1,6 @@
+pandas>=2.0.0
+numpy>=1.24.0
+requests>=2.31.0
+# Само за реконструираната лещова история: `data/<страна>/lens_history.parquet`
+# (analysis/lens_history.py). Живият журнал е CSV и не иска нищо допълнително.
+pyarrow>=14.0.0
