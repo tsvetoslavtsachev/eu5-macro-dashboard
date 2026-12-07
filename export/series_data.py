@@ -42,6 +42,12 @@ from core.staleness import (  # noqa: E402,F401
 
 RATE_TRANSFORMS = ("yoy_pct", "mom_pct", "qoq_pct")
 
+# ПРОЛЕТР4С2 (Италия, 07.12.2026): плъзгащите трансформации се показват такива,
+# каквито ги смята оценката. Наследеното от България показваше голото тримесечие
+# (салдо -2,0% при 4-тримесечно -3,1%) под име „4-тримесечна плъзгаща“, докато
+# z, процентилът и резултатът описват плъзгащата. Стойността и z вече са едно.
+SHOWN_AS_SCORED = RATE_TRANSFORMS + ("roll4q_mean", "yoy_roll4")
+
 # change_kind — огледало на us core/display.py::change_kind:
 #   "bps" (delta = diff*100, лихви/проценти), "absolute" (diff), "percent" (% промяна).
 BPS_PEER_GROUPS = {"unemployment", "yields", "lending_cost"}
@@ -65,7 +71,7 @@ def change_kind(key: str, meta: dict) -> str:
         return "absolute"
     # Серия, която вече Е процент/темп (is_rate на ниво, или yoy/mom/qoq
     # трансформация): промяната се чете в пункта (pp), не като % от процент.
-    if meta.get("is_rate") or meta.get("transform", "level") in RATE_TRANSFORMS:
+    if meta.get("is_rate") or meta.get("transform", "level") in SHOWN_AS_SCORED:
         return "absolute"
     return "percent"
 
@@ -138,7 +144,7 @@ def build_series_data(
         transform = meta.get("transform", "level")
         kind = change_kind(key, meta)
 
-        if transform in RATE_TRANSFORMS:
+        if transform in SHOWN_AS_SCORED:
             try:
                 display = apply_transform(raw, transform).dropna()
             except Exception:
@@ -150,7 +156,7 @@ def build_series_data(
             continue
 
         latest_date = str(shown.index[-1].date())
-        yoy = None if transform in RATE_TRANSFORMS else _yoy_change(raw, kind)
+        yoy = None if transform in SHOWN_AS_SCORED else _yoy_change(raw, kind)
 
         sc = scored.get((primary, key))
         if sc is None:  # контекстна серия — същият примитив на скорера

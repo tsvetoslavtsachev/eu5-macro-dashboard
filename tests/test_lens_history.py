@@ -16,6 +16,8 @@ from datetime import date
 import numpy as np
 import pandas as pd
 import pytest
+
+from tests._cache_guard import complete_or_skip
 from pandas.testing import assert_frame_equal
 
 from analysis import lens_history
@@ -64,8 +66,7 @@ def cache_snapshot():
         keys = [spec["_key"] for spec in series_by_source(source_name)]
         snapshot.update(adapter.get_snapshot(keys))
     snapshot = derive_series(splice_loans(snapshot))
-    if len(snapshot) < len(SERIES_CATALOG):
-        pytest.skip("кешът в data/ е непълен — тестът иска комитнатия кеш")
+    complete_or_skip(snapshot, SERIES_CATALOG)
     return snapshot
 
 
