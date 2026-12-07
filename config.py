@@ -18,7 +18,10 @@ COUNTRIES = {
     "FR": "Франция",
     "IT": "Италия",
     "ES": "Испания",
+    # ПРОЛЕТР4С2: петата страна, със свой каталог (ONS, BoE, OECD, Land Registry).
+    "UK": "Великобритания",
 }
+EURO_AREA = ("DE", "FR", "IT", "ES")
 COUNTRY = os.environ.get("EU5_COUNTRY", "DE").upper()
 if COUNTRY not in COUNTRIES:
     raise ValueError(f"EU5_COUNTRY={COUNTRY!r}: позволени са {sorted(COUNTRIES)}")

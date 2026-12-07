@@ -20,7 +20,7 @@ from config import COUNTRIES, COUNTRY, localize
 # затова `_build_snapshot` мълчаливо я подминава, а `sources/derived.py` я
 # произвежда СЛЕД сплайса. Флагът стои тук, за да не се промъкне изведена серия
 # като „забравена за фетчване" — валидаторът я приема само защото я декларираме.
-ALLOWED_SOURCES = {"eurostat", "ecb", "derived"}
+ALLOWED_SOURCES = {"eurostat", "ecb", "derived", "ons", "boe", "oecd", "landreg"}  # последните 4: Великобритания
 ALLOWED_REGIONS = set(COUNTRIES) | {"EU"}
 ALLOWED_LENSES = {"labor", "inflation", "growth", "credit", "external", "property",
                   "fiscal"}
@@ -910,7 +910,12 @@ def instantiate(template: dict[str, dict[str, Any]], country: str) -> dict[str, 
     return out
 
 
-SERIES_CATALOG: dict[str, dict[str, Any]] = instantiate(_TEMPLATE, COUNTRY)
+# ПРОЛЕТР4С2: Великобритания има свой каталог (Евростат и ЕЦБ не я носят след 2020 г.).
+from catalog.uk_series import UK_CATALOG  # noqa: E402
+
+SERIES_CATALOG: dict[str, dict[str, Any]] = (
+    UK_CATALOG if COUNTRY == "UK" else instantiate(_TEMPLATE, COUNTRY)
+)
 
 
 def series_by_source(source: str) -> list[dict[str, Any]]:

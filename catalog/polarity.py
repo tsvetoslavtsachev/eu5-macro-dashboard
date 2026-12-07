@@ -197,6 +197,13 @@ if COUNTRY == "DE":
 
 # Шаблонът → ключовете на страната от `config.COUNTRY` (`XX_HICP` → `DE_HICP`).
 POLARITY: dict[str, Any] = {localize(k): v for k, v in _POLARITY_TEMPLATE.items()}
+# ПРОЛЕТР4С2 (Великобритания): двете серии без двойник в шаблона. Останалите ключове
+# на Великобритания носят суфиксите на шаблона и посоките им идват от него.
+if COUNTRY == "UK":
+    POLARITY.update({
+        "UK_BUS_CONF": +1,            # като ESI: по-високо доверие = по-здраво
+        "UK_MORTGAGE_APPROVALS": +1,  # тръбата; зоната на разрешителните (−20..40, 4тр г/г) е мерена за м²
+    })
 OPT_PROVENANCE: dict[str, str] = {localize(k): v for k, v in _OPT_PROVENANCE_TEMPLATE.items()}
 
 OPT_SOURCE_NOTE = (
