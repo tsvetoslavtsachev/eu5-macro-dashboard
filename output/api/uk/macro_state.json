@@ -1,0 +1,73 @@
+{
+  "region": "UK",
+  "schema": "eu5-macro-state v1",
+  "engine": "robust-z-10y-mad",
+  "as_of_date": "2026-12-12",
+  "generated_at": "2026-12-12T17:24:08+00:00",
+  "note_bg": "НАБЛЮДЕНИЕ, НЕ СИГНАЛ — уредът наблюдава състояние, не издава сигнал за действие.",
+  "executive_summary": {
+    "composite_score": 48.7,
+    "regime_key": "deteriorating",
+    "regime_label_bg": "ВЛОШАВАЩ СЕ",
+    "regime_color": "#ff6d00",
+    "n_series": 20,
+    "n_lenses": 7,
+    "temp_count": 1,
+    "k1_ratio": 0.8891,
+    "composition": "41s7l-4763cf84",
+    "tension_sentence": "89% от лещовата енергия се погасява в средното — композитът е по-спокоен от състоянието; тежи кредитът (+4.9 т.), крепи пазарът на труда (-3.3 т.)."
+  },
+  "lenses": {
+    "inflation": {
+      "score": 52.5,
+      "health_z": 0.101,
+      "n_series": 2
+    },
+    "labor": {
+      "score": 73.1,
+      "health_z": 1.0,
+      "n_series": 1
+    },
+    "growth": {
+      "score": 58.6,
+      "health_z": 0.348,
+      "n_series": 6
+    },
+    "credit": {
+      "score": 13.0,
+      "health_z": -1.901,
+      "n_series": 5
+    },
+    "external": {
+      "score": 41.9,
+      "health_z": -0.326,
+      "n_series": 2
+    },
+    "property": {
+      "score": 50.5,
+      "health_z": 0.019,
+      "n_series": 2
+    },
+    "fiscal": {
+      "score": 42.5,
+      "health_z": -0.302,
+      "n_series": 2
+    }
+  },
+  "temperature": {
+    "n_hot": 1,
+    "n_total": 4,
+    "hot": [
+      {
+        "key": "UK_LOANS_NFC",
+        "name_bg": "Кредит за фирми (г/г)",
+        "value": 12.29,
+        "lo": 0.0,
+        "hi": 12.0,
+        "s": 6.0,
+        "last_date": "2026-10-01"
+      }
+    ],
+    "as_of": "2026-10-01"
+  }
+}

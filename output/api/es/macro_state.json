@@ -1,0 +1,73 @@
+{
+  "region": "ES",
+  "schema": "eu5-macro-state v1",
+  "engine": "robust-z-10y-mad",
+  "as_of_date": "2026-12-12",
+  "generated_at": "2026-12-12T17:23:31+00:00",
+  "note_bg": "НАБЛЮДЕНИЕ, НЕ СИГНАЛ — уредът наблюдава състояние, не издава сигнал за действие.",
+  "executive_summary": {
+    "composite_score": 49.1,
+    "regime_key": "deteriorating",
+    "regime_label_bg": "ВЛОШАВАЩ СЕ",
+    "regime_color": "#ff6d00",
+    "n_series": 25,
+    "n_lenses": 7,
+    "temp_count": 1,
+    "k1_ratio": 0.9004,
+    "composition": "37s7l-375e194e",
+    "tension_sentence": "90% от лещовата енергия се погасява в средното — композитът е по-спокоен от състоянието; тежи инфлацията (+2.9 т.), крепи държавните финанси (-2.1 т.)."
+  },
+  "lenses": {
+    "inflation": {
+      "score": 37.6,
+      "health_z": -0.508,
+      "n_series": 3
+    },
+    "labor": {
+      "score": 57.4,
+      "health_z": 0.298,
+      "n_series": 3
+    },
+    "growth": {
+      "score": 44.0,
+      "health_z": -0.243,
+      "n_series": 7
+    },
+    "credit": {
+      "score": 38.9,
+      "health_z": -0.453,
+      "n_series": 5
+    },
+    "external": {
+      "score": 57.9,
+      "health_z": 0.319,
+      "n_series": 2
+    },
+    "property": {
+      "score": 54.4,
+      "health_z": 0.178,
+      "n_series": 3
+    },
+    "fiscal": {
+      "score": 64.5,
+      "health_z": 0.598,
+      "n_series": 2
+    }
+  },
+  "temperature": {
+    "n_hot": 1,
+    "n_total": 5,
+    "hot": [
+      {
+        "key": "ES_HPI",
+        "name_bg": "Цени на жилищата (HPI, г/г)",
+        "value": 12.1,
+        "lo": 0.0,
+        "hi": 10.0,
+        "s": 4.0,
+        "last_date": "2026-04-01"
+      }
+    ],
+    "as_of": "2026-10-01"
+  }
+}

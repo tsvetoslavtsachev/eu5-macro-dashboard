@@ -1,0 +1,63 @@
+{
+  "region": "DE",
+  "schema": "eu5-macro-state v1",
+  "engine": "robust-z-10y-mad",
+  "as_of_date": "2026-12-12",
+  "generated_at": "2026-12-12T17:21:18+00:00",
+  "note_bg": "НАБЛЮДЕНИЕ, НЕ СИГНАЛ — уредът наблюдава състояние, не издава сигнал за действие.",
+  "executive_summary": {
+    "composite_score": 41.2,
+    "regime_key": "deteriorating",
+    "regime_label_bg": "ВЛОШАВАЩ СЕ",
+    "regime_color": "#ff6d00",
+    "n_series": 25,
+    "n_lenses": 7,
+    "temp_count": 0,
+    "k1_ratio": 0.3665,
+    "composition": "35s7l-8d296d35",
+    "tension_sentence": "37% от лещовата енергия се погасява в средното — композитът е по-спокоен от състоянието; тежи кредитът (+2.8 т.), крепи инфлацията (-3.2 т.)."
+  },
+  "lenses": {
+    "inflation": {
+      "score": 54.1,
+      "health_z": 0.165,
+      "n_series": 3
+    },
+    "labor": {
+      "score": 34.1,
+      "health_z": -0.66,
+      "n_series": 3
+    },
+    "growth": {
+      "score": 40.1,
+      "health_z": -0.4,
+      "n_series": 7
+    },
+    "credit": {
+      "score": 20.6,
+      "health_z": -1.347,
+      "n_series": 5
+    },
+    "external": {
+      "score": 25.9,
+      "health_z": -1.053,
+      "n_series": 2
+    },
+    "property": {
+      "score": 64.3,
+      "health_z": 0.589,
+      "n_series": 3
+    },
+    "fiscal": {
+      "score": 41.7,
+      "health_z": -0.337,
+      "n_series": 2
+    }
+  },
+  "temperature": {
+    "n_hot": 0,
+    "n_total": 5,
+    "hot": [],
+    "as_of": "2026-10-01"
+  }
+}
