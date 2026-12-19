@@ -2,7 +2,7 @@
   "ES_GDP_YOY": {
     "source_id": "namq_10_gdp?geo=ES&unit=CLV_PCH_SM&na_item=B1GQ&s_adj=SCA",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:22:48.719370",
+    "last_fetched": "2026-12-19T08:35:46.225275",
     "last_observation": "2026-07-01",
     "n_observations": 123,
     "data": {
@@ -134,7 +134,7 @@
   "ES_INDPRO": {
     "source_id": "sts_inpr_m?geo=ES&nace_r2=B-D&s_adj=CA&indic_bt=PRD&unit=I21",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:50.037431",
+    "last_fetched": "2026-12-19T08:35:47.206191",
     "last_observation": "2026-10-01",
     "n_observations": 418,
     "data": {
@@ -561,7 +561,7 @@
   "ES_CONS": {
     "source_id": "namq_10_gdp?geo=ES&unit=CLV_PCH_SM&na_item=P31_S14_S15&s_adj=SCA",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:22:51.360489",
+    "last_fetched": "2026-12-19T08:35:48.284697",
     "last_observation": "2026-07-01",
     "n_observations": 123,
     "data": {
@@ -693,7 +693,7 @@
   "ES_ESI": {
     "source_id": "ei_bssi_m_r2?geo=ES&indic=BS-ESI-I&s_adj=SA",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:52.570364",
+    "last_fetched": "2026-12-19T08:35:49.181722",
     "last_observation": "2026-11-01",
     "n_observations": 476,
     "data": {
@@ -1178,7 +1178,7 @@
   "ES_NGDP": {
     "source_id": "namq_10_gdp?geo=ES&unit=CP_MEUR&na_item=B1GQ&s_adj=NSA",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:22:53.603083",
+    "last_fetched": "2026-12-19T08:35:49.980848",
     "last_observation": "2026-07-01",
     "n_observations": 127,
     "data": {
@@ -1314,7 +1314,7 @@
   "ES_HICP": {
     "source_id": "prc_hicp_minr?geo=ES&coicop18=TOTAL&unit=RCH_A",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:54.806988",
+    "last_fetched": "2026-12-19T08:35:50.883652",
     "last_observation": "2026-11-01",
     "n_observations": 359,
     "data": {
@@ -1682,7 +1682,7 @@
   "ES_HICP_CORE": {
     "source_id": "prc_hicp_minr?geo=ES&coicop18=TOT_X_NRG_FOOD&unit=RCH_A",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:55.973869",
+    "last_fetched": "2026-12-19T08:35:51.784813",
     "last_observation": "2026-11-01",
     "n_observations": 300,
     "data": {
@@ -1991,7 +1991,7 @@
   "ES_INFL_PERCEIVED": {
     "source_id": "ei_bsco_m?geo=ES&indic=BS-PT-LY&s_adj=SA&unit=BAL",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:57.156029",
+    "last_fetched": "2026-12-19T08:35:52.720801",
     "last_observation": "2026-11-01",
     "n_observations": 486,
     "data": {
@@ -2486,7 +2486,7 @@
   "ES_UNRATE": {
     "source_id": "une_rt_m?geo=ES&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:22:58.345202",
+    "last_fetched": "2026-12-19T08:35:53.615409",
     "last_observation": "2026-10-01",
     "n_observations": 487,
     "data": {
@@ -2982,7 +2982,7 @@
   "ES_WAGES": {
     "source_id": "namq_10_a10?geo=ES&unit=CP_MEUR&nace_r2=TOTAL&na_item=D1&s_adj=SCA",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:22:59.686649",
+    "last_fetched": "2026-12-19T08:35:54.447687",
     "last_observation": "2026-07-01",
     "n_observations": 127,
     "data": {
@@ -3118,7 +3118,7 @@
   "ES_CA_GDP": {
     "source_id": "bop_gdp6_q?geo=ES&bop_item=CA&stk_flow=BAL&partner=WRL_REST",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:00.715081",
+    "last_fetched": "2026-12-19T08:35:55.259784",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {
@@ -3253,7 +3253,7 @@
   "ES_TRADE_GS": {
     "source_id": "bop_gdp6_q?geo=ES&bop_item=GS&stk_flow=BAL&partner=WRL_REST",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:01.724170",
+    "last_fetched": "2026-12-19T08:35:56.078252",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {
@@ -3388,7 +3388,7 @@
   "ES_LT_RATE": {
     "source_id": "irt_lt_mcby_m?geo=ES",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:02.881382",
+    "last_fetched": "2026-12-19T08:35:56.978212",
     "last_observation": "2026-11-01",
     "n_observations": 563,
     "data": {
@@ -3960,7 +3960,7 @@
   "ES_HPI": {
     "source_id": "prc_hpi_q?geo=ES&purchase=TOTAL&unit=RCH_A",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:03.909791",
+    "last_fetched": "2026-12-19T08:35:57.792464",
     "last_observation": "2026-04-01",
     "n_observations": 79,
     "data": {
@@ -4048,9 +4048,9 @@
   "ES_CONSTR": {
     "source_id": "sts_copr_m?geo=ES&nace_r2=F&s_adj=CA&indic_bt=PRD&unit=I21",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:05.077885",
-    "last_observation": "2026-09-01",
-    "n_observations": 321,
+    "last_fetched": "2026-12-19T08:35:58.746763",
+    "last_observation": "2026-10-01",
+    "n_observations": 322,
     "data": {
       "2000-01-01": 166.3,
       "2000-02-01": 174.4,
@@ -4365,20 +4365,21 @@
       "2025-11-01": 127.3,
       "2025-12-01": 145.4,
       "2026-01-01": 86.4,
-      "2026-02-01": 92.2,
-      "2026-03-01": 108.7,
-      "2026-04-01": 109.8,
-      "2026-05-01": 108.8,
-      "2026-06-01": 111.8,
-      "2026-07-01": 121.6,
-      "2026-08-01": 90.0,
-      "2026-09-01": 101.9
+      "2026-02-01": 92.1,
+      "2026-03-01": 108.6,
+      "2026-04-01": 106.2,
+      "2026-05-01": 105.6,
+      "2026-06-01": 107.3,
+      "2026-07-01": 115.8,
+      "2026-08-01": 86.6,
+      "2026-09-01": 97.9,
+      "2026-10-01": 109.6
     }
   },
   "ES_PERMITS": {
     "source_id": "sts_cobp_q?geo=ES&indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&s_adj=SCA&unit=I21",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:06.421483",
+    "last_fetched": "2026-12-19T08:35:59.569861",
     "last_observation": "2026-04-01",
     "n_observations": 106,
     "data": {
@@ -4493,9 +4494,9 @@
   "ES_RENTS": {
     "source_id": "prc_hicp_minr?geo=ES&coicop18=CP041&unit=RCH_A",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:07.590290",
-    "last_observation": "2026-10-01",
-    "n_observations": 358,
+    "last_fetched": "2026-12-19T08:36:00.466668",
+    "last_observation": "2026-11-01",
+    "n_observations": 359,
     "data": {
       "1997-01-01": 7.5,
       "1997-02-01": 7.1,
@@ -4854,13 +4855,14 @@
       "2026-07-01": 2.5,
       "2026-08-01": 2.5,
       "2026-09-01": 2.5,
-      "2026-10-01": 2.6
+      "2026-10-01": 2.6,
+      "2026-11-01": 2.6
     }
   },
   "ES_GOV_BALANCE": {
     "source_id": "gov_10q_ggnfa?geo=ES&unit=PC_GDP&s_adj=NSA&sector=S13&na_item=B9",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:08.612682",
+    "last_fetched": "2026-12-19T08:36:01.302706",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {
@@ -4995,7 +4997,7 @@
   "ES_GOV_DEBT": {
     "source_id": "gov_10q_ggdebt?geo=ES&na_item=GD&sector=S13&unit=PC_GDP",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:09.620524",
+    "last_fetched": "2026-12-19T08:36:02.123068",
     "last_observation": "2026-04-01",
     "n_observations": 123,
     "data": {
@@ -5127,7 +5129,7 @@
   "ES_SERVICES_CONF": {
     "source_id": "ei_bsse_m_r2?geo=ES&indic=BS-SCI&s_adj=SA&unit=BAL",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:10.817491",
+    "last_fetched": "2026-12-19T08:36:03.004471",
     "last_observation": "2026-11-01",
     "n_observations": 362,
     "data": {
@@ -5498,7 +5500,7 @@
   "ES_CONS_CONF": {
     "source_id": "ei_bsco_m?geo=ES&indic=BS-CSMCI&s_adj=SA&unit=BAL",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:11.993930",
+    "last_fetched": "2026-12-19T08:36:03.919210",
     "last_observation": "2026-11-01",
     "n_observations": 486,
     "data": {
@@ -5993,7 +5995,7 @@
   "ES_RETAIL": {
     "source_id": "sts_trtu_m?geo=ES&nace_r2=G47&indic_bt=VOL_SLS&s_adj=SCA&unit=I21",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:13.168944",
+    "last_fetched": "2026-12-19T08:36:04.799754",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -6324,7 +6326,7 @@
   "ES_PPI": {
     "source_id": "sts_inppd_m?geo=ES&nace_r2=B-E36&indic_bt=PRC_PRR_DOM&s_adj=NSA&unit=I21",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:14.677423",
+    "last_fetched": "2026-12-19T08:36:05.698664",
     "last_observation": "2026-10-01",
     "n_observations": 622,
     "data": {
@@ -6955,7 +6957,7 @@
   "ES_EMPLOYMENT": {
     "source_id": "namq_10_pe?geo=ES&unit=THS_PER&na_item=EMP_DC&s_adj=SCA",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:15.733657",
+    "last_fetched": "2026-12-19T08:36:06.517674",
     "last_observation": "2026-07-01",
     "n_observations": 127,
     "data": {
@@ -7091,7 +7093,7 @@
   "DE_LT_RATE": {
     "source_id": "irt_lt_mcby_m?geo=DE",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:16.959453",
+    "last_fetched": "2026-12-19T08:36:07.444400",
     "last_observation": "2026-11-01",
     "n_observations": 563,
     "data": {
@@ -7663,7 +7665,7 @@
   "ES_INFL_EXPECT": {
     "source_id": "ei_bsco_m?geo=ES&indic=BS-PT-NY&s_adj=SA&unit=BAL",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:18.162229",
+    "last_fetched": "2026-12-19T08:36:08.358918",
     "last_observation": "2026-11-01",
     "n_observations": 486,
     "data": {
@@ -8158,7 +8160,7 @@
   "ES_GOV_INTEREST": {
     "source_id": "gov_10q_ggnfa?geo=ES&unit=PC_GDP&s_adj=NSA&sector=S13&na_item=D41PAY",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:19.174417",
+    "last_fetched": "2026-12-19T08:36:09.162271",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {
@@ -8293,7 +8295,7 @@
   "ES_GOV_INTEREST_MEUR": {
     "source_id": "gov_10q_ggnfa?geo=ES&unit=MIO_EUR&s_adj=NSA&sector=S13&na_item=D41PAY",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:20.212940",
+    "last_fetched": "2026-12-19T08:36:09.974262",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {
@@ -8428,7 +8430,7 @@
   "ES_GOV_DEBT_MEUR": {
     "source_id": "gov_10q_ggdebt?geo=ES&na_item=GD&sector=S13&unit=MIO_EUR",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:23:21.214532",
+    "last_fetched": "2026-12-19T08:36:10.813954",
     "last_observation": "2026-04-01",
     "n_observations": 126,
     "data": {

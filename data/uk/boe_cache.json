@@ -2,7 +2,7 @@
   "UK_LT_RATE": {
     "source_id": "IUDMNZC@daily",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:47.839594",
+    "last_fetched": "2026-12-19T08:36:37.466592",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -334,7 +334,7 @@
   "UK_LENDING_RATE": {
     "source_id": "IUMBV34@monthly",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:49.464239",
+    "last_fetched": "2026-12-19T08:36:38.423844",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -666,7 +666,7 @@
   "UK_LOANS_NFC": {
     "source_id": "LPMBC57@monthly",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:50.562478",
+    "last_fetched": "2026-12-19T08:36:44.440796",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -997,7 +997,7 @@
   "UK_MORTGAGE_APPROVALS": {
     "source_id": "LPMVTVX@monthly",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:51.654852",
+    "last_fetched": "2026-12-19T08:36:45.508975",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -1328,7 +1328,7 @@
   "UK_LOANS_SECURED": {
     "source_id": "LPMVTXK@monthly",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:52.868378",
+    "last_fetched": "2026-12-19T08:36:46.490372",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -1659,7 +1659,7 @@
   "UK_CONSUMER_CREDIT": {
     "source_id": "LPMBI2O@monthly",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:53.941919",
+    "last_fetched": "2026-12-19T08:36:47.555992",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -1990,7 +1990,7 @@
   "UK_INFL_EXPECT": {
     "source_id": "IUDMIZC@daily",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:55.313660",
+    "last_fetched": "2026-12-19T08:36:49.188047",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -2322,7 +2322,7 @@
   "UK_BANK_RATE": {
     "source_id": "IUDBEDR@daily",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:56.753282",
+    "last_fetched": "2026-12-19T08:36:50.672810",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -2654,7 +2654,7 @@
   "UK_SONIA": {
     "source_id": "IUDSOIA@daily",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:23:58.217080",
+    "last_fetched": "2026-12-19T08:36:52.403184",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -2986,7 +2986,7 @@
   "UK_GBP_ERI": {
     "source_id": "XUDLBK67@daily",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:24:00.015369",
+    "last_fetched": "2026-12-19T08:36:53.934730",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {

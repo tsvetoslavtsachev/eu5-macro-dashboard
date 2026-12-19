@@ -2,7 +2,7 @@
   "UK_BUS_CONF": {
     "source_id": "GBR.M.BCICP......",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:24:01.670336",
+    "last_fetched": "2026-12-19T08:36:55.545425",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {
@@ -334,7 +334,7 @@
   "UK_CONS_CONF": {
     "source_id": "GBR.M.CCICP......",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:24:03.122781",
+    "last_fetched": "2026-12-19T08:36:56.943992",
     "last_observation": "2026-11-01",
     "n_observations": 323,
     "data": {

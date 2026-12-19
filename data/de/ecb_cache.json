@@ -2,7 +2,7 @@
   "DE_LENDING_RATE": {
     "source_id": "MIR/M.DE.B.A2A.A.R.A.2240.EUR.N",
     "schedule": "monthly",
-    "last_fetched": "2026-12-12T17:21:09.592794",
+    "last_fetched": "2026-12-19T08:34:27.923822",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -333,7 +333,7 @@
   "DE_LOANS_NFC": {
     "source_id": "BSI/M.DE.N.A.A20.A.1.U6.2240.Z01.E",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:21:12.115061",
+    "last_fetched": "2026-12-19T08:34:30.180050",
     "last_observation": "2026-10-01",
     "n_observations": 286,
     "data": {
@@ -628,7 +628,7 @@
   "DE_LOANS_HH": {
     "source_id": "BSI/M.DE.N.A.A20.A.1.U6.2250.Z01.E",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-12T17:21:14.492378",
+    "last_fetched": "2026-12-19T08:34:32.246990",
     "last_observation": "2026-10-01",
     "n_observations": 286,
     "data": {
