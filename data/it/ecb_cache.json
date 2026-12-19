@@ -2,7 +2,7 @@
   "IT_LENDING_RATE": {
     "source_id": "MIR/M.IT.B.A2A.A.R.A.2240.EUR.N",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:35:41.868666",
+    "last_fetched": "2026-12-19T08:47:33.157612",
     "last_observation": "2026-10-01",
     "n_observations": 322,
     "data": {
@@ -333,7 +333,7 @@
   "IT_LOANS_NFC": {
     "source_id": "BSI/M.IT.N.A.A20.A.1.U6.2240.Z01.E",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:35:42.736860",
+    "last_fetched": "2026-12-19T08:47:34.368534",
     "last_observation": "2026-10-01",
     "n_observations": 286,
     "data": {
@@ -628,7 +628,7 @@
   "IT_LOANS_HH": {
     "source_id": "BSI/M.IT.N.A.A20.A.1.U6.2250.Z01.E",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:35:43.613749",
+    "last_fetched": "2026-12-19T08:47:35.331572",
     "last_observation": "2026-10-01",
     "n_observations": 286,
     "data": {

@@ -2,7 +2,7 @@
   "UK_GDP_YOY": {
     "source_id": "/economy/grossdomesticproductgdp/timeseries/ihyr/pn2@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:26.006567",
+    "last_fetched": "2026-12-19T08:48:18.636913",
     "last_observation": "2026-07-01",
     "n_observations": 283,
     "data": {
@@ -294,7 +294,7 @@
   "UK_INDPRO": {
     "source_id": "/economy/economicoutputandproductivity/output/timeseries/k222/diop@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:26.544507",
+    "last_fetched": "2026-12-19T08:48:19.347463",
     "last_observation": "2026-10-01",
     "n_observations": 946,
     "data": {
@@ -1249,7 +1249,7 @@
   "UK_CONS": {
     "source_id": "/economy/nationalaccounts/satelliteaccounts/timeseries/abjr/pn2@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:27.250853",
+    "last_fetched": "2026-12-19T08:48:20.050418",
     "last_observation": "2026-07-01",
     "n_observations": 287,
     "data": {
@@ -1545,7 +1545,7 @@
   "UK_RETAIL": {
     "source_id": "/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:27.792848",
+    "last_fetched": "2026-12-19T08:48:20.635189",
     "last_observation": "2026-11-01",
     "n_observations": 371,
     "data": {
@@ -1925,7 +1925,7 @@
   "UK_HICP": {
     "source_id": "/economy/inflationandpriceindices/timeseries/d7g7/mm23@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:28.339049",
+    "last_fetched": "2026-12-19T08:48:21.167594",
     "last_observation": "2026-11-01",
     "n_observations": 455,
     "data": {
@@ -2389,7 +2389,7 @@
   "UK_HICP_CORE": {
     "source_id": "/economy/inflationandpriceindices/timeseries/dko8/mm23@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:28.876691",
+    "last_fetched": "2026-12-19T08:48:21.862058",
     "last_observation": "2026-11-01",
     "n_observations": 455,
     "data": {
@@ -2853,7 +2853,7 @@
   "UK_UNRATE": {
     "source_id": "/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:29.424424",
+    "last_fetched": "2026-12-19T08:48:22.399476",
     "last_observation": "2026-09-01",
     "n_observations": 668,
     "data": {
@@ -3530,7 +3530,7 @@
   "UK_WAGES": {
     "source_id": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:29.958529",
+    "last_fetched": "2026-12-19T08:48:23.135583",
     "last_observation": "2026-10-01",
     "n_observations": 308,
     "data": {
@@ -3847,7 +3847,7 @@
   "UK_EMPLOYMENT": {
     "source_id": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz/lms@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:30.499668",
+    "last_fetched": "2026-12-19T08:48:23.715194",
     "last_observation": "2026-09-01",
     "n_observations": 668,
     "data": {
@@ -4524,7 +4524,7 @@
   "UK_CA_GDP": {
     "source_id": "/economy/nationalaccounts/balanceofpayments/timeseries/aa6h/ukea@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:31.157336",
+    "last_fetched": "2026-12-19T08:48:24.418920",
     "last_observation": "2026-04-01",
     "n_observations": 286,
     "data": {
@@ -4819,7 +4819,7 @@
   "UK_NGDP": {
     "source_id": "/economy/grossdomesticproductgdp/timeseries/ybha/pn2@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:31.786958",
+    "last_fetched": "2026-12-19T08:48:25.180396",
     "last_observation": "2026-07-01",
     "n_observations": 287,
     "data": {
@@ -5115,7 +5115,7 @@
   "UK_TRADE_MGBP": {
     "source_id": "/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/pn2@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:32.478986",
+    "last_fetched": "2026-12-19T08:48:25.879533",
     "last_observation": "2026-07-01",
     "n_observations": 287,
     "data": {
@@ -5411,7 +5411,7 @@
   "UK_GOV_BALANCE_MGBP": {
     "source_id": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/mduk/edp@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:33.156885",
+    "last_fetched": "2026-12-19T08:48:26.601922",
     "last_observation": "2026-04-01",
     "n_observations": 254,
     "data": {
@@ -5674,7 +5674,7 @@
   "UK_GOV_INTEREST_MGBP": {
     "source_id": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jnus/edp@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:33.806437",
+    "last_fetched": "2026-12-19T08:48:27.280588",
     "last_observation": "2026-04-01",
     "n_observations": 170,
     "data": {
@@ -5853,7 +5853,7 @@
   "UK_GOV_DEBT_MGBP": {
     "source_id": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/bkpx/pusf@q",
     "schedule": "quarterly",
-    "last_fetched": "2026-12-19T08:36:34.488125",
+    "last_fetched": "2026-12-19T08:48:28.008931",
     "last_observation": "2026-07-01",
     "n_observations": 141,
     "data": {
@@ -6003,7 +6003,7 @@
   "UK_PSND": {
     "source_id": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:35.035386",
+    "last_fetched": "2026-12-19T08:48:28.547164",
     "last_observation": "2026-10-01",
     "n_observations": 404,
     "data": {
@@ -6416,7 +6416,7 @@
   "UK_RENTS": {
     "source_id": "/economy/inflationandpriceindices/timeseries/d7gq/mm23@m",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:36:35.746185",
+    "last_fetched": "2026-12-19T08:48:29.258017",
     "last_observation": "2026-11-01",
     "n_observations": 455,
     "data": {
