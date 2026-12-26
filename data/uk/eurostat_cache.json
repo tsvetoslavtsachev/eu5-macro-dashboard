@@ -2,7 +2,7 @@
   "DE_LT_RATE": {
     "source_id": "irt_lt_mcby_m?geo=DE",
     "schedule": "monthly",
-    "last_fetched": "2026-12-19T08:48:17.923380",
+    "last_fetched": "2026-12-26T06:06:57.364333",
     "last_observation": "2026-11-01",
     "n_observations": 563,
     "data": {

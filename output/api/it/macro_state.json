@@ -2,25 +2,25 @@
   "region": "IT",
   "schema": "eu5-macro-state v1",
   "engine": "robust-z-10y-mad",
-  "as_of_date": "2026-12-19",
-  "generated_at": "2026-12-19T08:47:37+00:00",
+  "as_of_date": "2026-12-26",
+  "generated_at": "2026-12-26T06:05:47+00:00",
   "note_bg": "НАБЛЮДЕНИЕ, НЕ СИГНАЛ — уредът наблюдава състояние, не издава сигнал за действие.",
   "executive_summary": {
-    "composite_score": 40.8,
+    "composite_score": 41.1,
     "regime_key": "deteriorating",
     "regime_label_bg": "ВЛОШАВАЩ СЕ",
     "regime_color": "#ff6d00",
     "n_series": 25,
     "n_lenses": 7,
     "temp_count": 0,
-    "k1_ratio": 0.3824,
+    "k1_ratio": 0.3897,
     "composition": "37s7l-f3eb596f",
-    "tension_sentence": "38% от лещовата енергия се погасява в средното — композитът е по-спокоен от състоянието; тежи инфлацията (+3.3 т.), крепи пазарът на труда (-3.3 т.)."
+    "tension_sentence": "39% от лещовата енергия се погасява в средното — композитът е по-спокоен от състоянието; тежи инфлацията (+3.1 т.), крепи пазарът на труда (-3.3 т.)."
   },
   "lenses": {
     "inflation": {
-      "score": 27.4,
-      "health_z": -0.972,
+      "score": 28.8,
+      "health_z": -0.906,
       "n_series": 3
     },
     "labor": {
